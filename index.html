@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Vicky's Vogue — Basic Tops, Tanks, Nightwear &amp; Loungewear</title>
+  <meta name="theme-color" content="#6D1D3A">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+tailwind.config = {
+  darkMode: 'class',
+  theme: { extend: {
+    colors: {
+      'baby-pink':'#F4C2D7','on-baby-pink':'#2F1121','burgundy':'#6D1D3A','on-burgundy':'#FFFFFF',
+      'black':'#141213','on-black':'#FFFBFF','baby-pink-soft':'#FFECF2','burgundy-tint':'#FFD9E1',
+      'light-surface':'#FFFBFF','light-surface-container-low':'#FFECEF','light-surface-container':'#F6EFF0',
+      'light-on-surface':'#141213','light-on-surface-variant':'#544246','light-outline-variant':'#D9C0C5'
+    },
+    borderRadius:{'sm':'4px','DEFAULT':'8px','md':'12px','lg':'16px','xl':'24px','full':'9999px'},
+    spacing:{'gutter-xs':'4px','gutter-sm':'8px','gutter-md':'16px','gutter-lg':'24px','gutter-xl':'32px','section':'64px','page-margin':'24px'},
+    fontFamily:{'display':['"Playfair"','serif'],'headline':['"Playfair"','serif'],'title':['"Alata"','sans-serif'],'body':['"Alata"','sans-serif'],'label':['"Alata"','sans-serif']},
+    fontSize:{
+      'display-lg':['56px',{lineHeight:'64px',letterSpacing:'-0.75px',fontWeight:'600'}],
+      'display-lg-mobile':['32px',{lineHeight:'38px',letterSpacing:'-0.25px',fontWeight:'600'}],
+      'headline-lg':['36px',{lineHeight:'44px',letterSpacing:'-0.5px',fontWeight:'600'}],
+      'headline-lg-mobile':['28px',{lineHeight:'34px',letterSpacing:'-0.25px',fontWeight:'600'}],
+      'headline-md':['28px',{lineHeight:'34px',letterSpacing:'-0.25px',fontWeight:'500'}],
+      'title-lg':['20px',{lineHeight:'28px',fontWeight:'400'}],
+      'title-md':['16px',{lineHeight:'24px',letterSpacing:'0.1px',fontWeight:'400'}],
+      'body-lg':['16px',{lineHeight:'26px',fontWeight:'400'}],
+      'body-md':['14px',{lineHeight:'22px',letterSpacing:'0.1px',fontWeight:'400'}],
+      'label-lg':['14px',{lineHeight:'20px',letterSpacing:'0.5px',fontWeight:'400'}],
+      'label-sm':['12px',{lineHeight:'16px',letterSpacing:'0.6px',fontWeight:'500'}]
+    },
+    transitionDuration:{'state-change':'150ms','surface-enter':'240ms'}
+  } }
+};
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alata&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined{display:inline-block;width:1em;height:1em;line-height:1!important;box-sizing:content-box;overflow:hidden;white-space:nowrap;direction:ltr;vertical-align:middle}
+    [hidden]{display:none!important}
+    :focus-visible{outline:2px solid #6D1D3A;outline-offset:2px}
+    .rise{opacity:0;transform:translateY(22px);animation:rise .8s cubic-bezier(.2,0,0,1) forwards;animation-delay:var(--d,0s)}
+    @keyframes rise{to{opacity:1;transform:none}}
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,0,0,1),transform .7s cubic-bezier(.2,0,0,1);transition-delay:var(--d,0s)}
+    .reveal.in{opacity:1;transform:none}
+    .float{animation:float 6s ease-in-out infinite}
+    @keyframes float{50%{transform:translateY(-10px)}}
+    .pop{animation:pop .45s cubic-bezier(.2,0,0,1)}
+    @keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+    .bump{animation:bump .35s}
+    @keyframes bump{40%{transform:scale(1.25)}}
+    .marquee{overflow:hidden}
+    .track{display:flex;width:max-content;animation:slide var(--t,40s) linear infinite}
+    .track.rev{animation-direction:reverse}
+    .marquee:hover .track{animation-play-state:paused}
+    @keyframes slide{to{transform:translateX(-50%)}}
+    .fade-edges{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+    #drawer{transform:translateX(100%);transition:transform .3s cubic-bezier(.2,0,0,1)}
+    #bag-overlay{opacity:0;pointer-events:none;transition:opacity .25s}
+    #bag-overlay.open{opacity:1;pointer-events:auto}
+    #bag-overlay.open #drawer{transform:none}
+    #menu{max-height:0;overflow:hidden;transition:max-height .3s ease}
+    #menu.open{max-height:360px}
+    .wishlist-toggle.saved{color:#6D1D3A;border-color:#6D1D3A;background:#FFECF2}
+    #toast{transform:translate(-50%,140%);transition:transform .3s cubic-bezier(.2,0,0,1)}
+    #toast.show{transform:translate(-50%,0)}
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+      .rise,.reveal{opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-baby-pink selection:text-on-baby-pink">
+<div class="flex flex-col min-h-screen">
+
+  <!-- Top Announcement Strip -->
+  <div class="bg-black text-on-black py-2 marquee"><div class="track font-label text-label-sm whitespace-nowrap" style="--t:35s"><div class="flex shrink-0"><span class="px-8">Complimentary shipping on orders over $75 • Baby Pink, Black &amp; Burgundy Capsule • 15% off your first order with code VOGUE15</span><span class="px-8">Complimentary shipping on orders over $75 • Baby Pink, Black &amp; Burgundy Capsule • 15% off your first order with code VOGUE15</span></div><div class="flex shrink-0" aria-hidden="true"><span class="px-8">Complimentary shipping on orders over $75 • Baby Pink, Black &amp; Burgundy Capsule • 15% off your first order with code VOGUE15</span><span class="px-8">Complimentary shipping on orders over $75 • Baby Pink, Black &amp; Burgundy Capsule • 15% off your first order with code VOGUE15</span></div></div></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-16 flex items-center justify-between gap-gutter-md">
+      <a href="#top" class="flex items-center gap-gutter-sm shrink-0">
+        <span class="w-3 h-3 rounded-full bg-burgundy inline-block" aria-hidden="true"></span>
+        <span class="font-headline text-title-lg text-light-on-surface tracking-tight">Vicky's Vogue</span>
+      </a>
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#collections" class="font-label text-label-lg text-light-on-surface-variant hover:text-burgundy transition-colors duration-state-change">Collections</a>
+        <a href="#shop" class="font-label text-label-lg text-light-on-surface-variant hover:text-burgundy transition-colors duration-state-change">Shop All</a>
+        <a href="#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-burgundy transition-colors duration-state-change">About Us</a>
+        <a href="#reviews" class="font-label text-label-lg text-light-on-surface-variant hover:text-burgundy transition-colors duration-state-change">Reviews</a>
+        <a href="#club" class="font-label text-label-lg text-light-on-surface-variant hover:text-burgundy transition-colors duration-state-change">Vogue Club</a>
+      </nav>
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button type="button" id="wishlist-header-btn" aria-label="Saved items" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface transition-colors duration-state-change hover:bg-baby-pink-soft hover:border-burgundy hover:text-burgundy">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+          <span id="wish-count" hidden class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-burgundy text-white text-[10px] flex items-center justify-center">0</span>
+        </button>
+        <button type="button" id="open-bag-btn" class="inline-flex items-center justify-center gap-gutter-sm rounded-full bg-black text-on-black px-gutter-md md:px-gutter-lg py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-burgundy hover:text-on-burgundy">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+          <span>Bag (<span id="bag-count" class="tabular-nums">0</span>)</span>
+        </button>
+        <button type="button" id="menu-btn" aria-label="Menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant"><span id="menu-ic" class="material-symbols-outlined text-title-lg">menu</span></button>
+      </div>
+    </div>
+    <nav id="menu" aria-label="Mobile" class="md:hidden border-t border-light-outline-variant bg-light-surface">
+      <div class="px-gutter-md py-2 flex flex-col font-body text-body-lg">
+        <a class="py-3 border-b border-light-outline-variant/60" href="#collections">Collections</a>
+        <a class="py-3 border-b border-light-outline-variant/60" href="#shop">Shop All</a>
+        <a class="py-3 border-b border-light-outline-variant/60" href="#about">About Us</a>
+        <a class="py-3 border-b border-light-outline-variant/60" href="#reviews">Reviews</a>
+        <a class="py-3" href="#club">Vogue Club</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- Hero -->
+    <section class="bg-baby-pink-soft border-b border-light-outline-variant overflow-hidden">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+          <div class="rise flex items-center gap-gutter-sm">
+            <span class="w-6 h-px bg-burgundy inline-block" aria-hidden="true"></span>
+            <span class="font-label text-label-sm text-burgundy uppercase">Everyday Capsule • 2026</span>
+          </div>
+          <h1 class="rise font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance" style="--d:.1s">Soft Basics, Tailored for Every Hour</h1>
+          <p class="rise font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" style="--d:.2s">Cute basic tops, ribbed tank tops, silky nightwear, and plush loungewear—crafted in our signature baby pink, jet black, and deep burgundy palette.</p>
+          <div class="rise flex flex-wrap items-center gap-gutter-md pt-gutter-xs" style="--d:.3s">
+            <a href="#shop" class="inline-flex items-center justify-center rounded-full bg-burgundy text-on-burgundy px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-black hover:text-on-black">Shop Collection</a>
+            <a href="#collections" class="inline-flex items-center justify-center rounded-full bg-baby-pink text-on-baby-pink px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-burgundy hover:text-on-burgundy">Browse Categories</a>
+          </div>
+          <div class="rise flex flex-wrap items-center gap-x-gutter-lg gap-y-2 pt-gutter-sm border-t border-light-outline-variant w-full max-w-md" style="--d:.4s">
+            <div class="flex items-center gap-gutter-sm"><span class="w-4 h-4 rounded-full bg-baby-pink border border-light-outline-variant inline-block"></span><span class="font-label text-label-sm">Baby Pink</span></div>
+            <div class="flex items-center gap-gutter-sm"><span class="w-4 h-4 rounded-full bg-black inline-block"></span><span class="font-label text-label-sm">Black</span></div>
+            <div class="flex items-center gap-gutter-sm"><span class="w-4 h-4 rounded-full bg-burgundy inline-block"></span><span class="font-label text-label-sm">Burgundy</span></div>
+          </div>
+        </div>
+        <div class="lg:col-span-6 rise" style="--d:.25s">
+          <div class="relative max-w-sm sm:max-w-lg mx-auto">
+            <div class="float rounded-xl overflow-hidden border border-light-outline-variant bg-light-surface">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBr9QR43A4xpN1oAUwoF5pM1-bsCVKK0kRXd6SkVMpevO5z6ftBrs4qKPE32LkPUJAHfOA_3QUnQI3-GpgPTgX9IRT9dked9JYqkn85lykcS5VRi01LGefZGnGEYgbhYVAxa6nq-hOfMWZujowbDwtGUUQJQ9XPss7kcmC_fS96ERp_Q1V_0bhclu6Vd1Fvs3ouz0IL7UpG11hnfZ45djjZ9JUAnTUT0cIr33iJ8SPygSqcdQjTQ_p8" alt="Model wearing Vicky's Vogue burgundy ribbed tank top and black loungewear trousers against a soft baby pink backdrop" class="w-full aspect-[3/4] object-cover" fetchpriority="high">
+            </div>
+            <div class="mt-gutter-md flex items-center justify-between px-gutter-xs">
+              <span class="font-label text-label-sm text-light-on-surface-variant">Featured: Everyday Ribbed Tank</span>
+              <span class="font-label text-label-sm text-burgundy tabular-nums">$24 • XS–XL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collections -->
+    <section id="collections" class="py-gutter-xl md:py-section bg-light-surface">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+        <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">Four Ways to Wear Vicky's Vogue</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant max-w-prose">From morning coffee runs to winding down at midnight, pick a category to jump straight to the rack.</p>
+          </div>
+          <a href="#shop" class="font-label text-label-lg text-burgundy hover:text-black transition-colors duration-state-change inline-flex items-center gap-gutter-xs shrink-0">View All 8 Pieces <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span></a>
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-gutter-lg items-stretch">
+            <a href="#shop" data-category-jump="basic-tops" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="reveal h-full rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex flex-col transition-colors duration-state-change hover:border-burgundy hover:bg-baby-pink-soft group" style="--d:0.00s">
+              <div class="aspect-[3/4] sm:aspect-[4/3] overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC34rGdBatbbRoewlEkG_eYsKEcf9xVr-5jW8rStjwTdfz3hX2QGSnmEbzDq1VURluF1lGpEz_h4-3H7ops3XarkDtLNHkXmiCPmdUQ2-hdBI3mwrSO5_3b9srg1Irhf1N3PQm63dLSB_SZdIQ_gcFWlxps1CaQW6YqAjtNETkmOVB6x_LWs1vZ8kxtcmbzgS86mTzXvcHSMOkQS4JJZ-TM2F4GqzmhTJvOWiRH-jVoMQ9deAfNXw" alt="Cute baby pink fitted basic top" class="w-full h-full object-cover object-top transition-transform duration-surface-enter group-hover:scale-105">
+              </div>
+              <div class="p-3 md:p-gutter-md flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg md:text-headline-md text-light-on-surface">Basic Tops</h3>
+                <p class="font-body text-label-sm md:text-body-md text-light-on-surface-variant">Fitted baby tees &amp; sculpted long sleeves</p>
+              </div>
+            </a>
+            <a href="#shop" data-category-jump="tank-tops" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="reveal h-full rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex flex-col transition-colors duration-state-change hover:border-burgundy hover:bg-baby-pink-soft group" style="--d:0.08s">
+              <div class="aspect-[3/4] sm:aspect-[4/3] overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCb5qDorS2e9P0vY84a9iu0SC-1FodkBC62M_MZs9j7hyBdzmZGViGqGh-bxlxevwUXuOukPK1nrRxzXWii7VfnZ3xFd-lUoawvgbdKxW-g6k8COI1980lBr79Dwu7VDmezDURBLkU3tRn9CC0HH3qeginTicfjoTNfTt8-NT5h60uytiEuSfPjq6oVv5TJQPJ84ANh_MzyPOh4zqlIwrpLYrSA991T1dYIfigCrSvdvWAW4OU09D2Upj0" alt="Deep burgundy ribbed tank top" class="w-full h-full object-cover object-top transition-transform duration-surface-enter group-hover:scale-105">
+              </div>
+              <div class="p-3 md:p-gutter-md flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg md:text-headline-md text-light-on-surface">Tank Tops</h3>
+                <p class="font-body text-label-sm md:text-body-md text-light-on-surface-variant">Ribbed scoop necks &amp; satin-trim halters</p>
+              </div>
+            </a>
+            <a href="#shop" data-category-jump="nightwear" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="reveal h-full rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex flex-col transition-colors duration-state-change hover:border-burgundy hover:bg-baby-pink-soft group" style="--d:0.16s">
+              <div class="aspect-[3/4] sm:aspect-[4/3] overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5-ywRlxxcEmDTFpZu0o2A0tWXa0xDdMS8OQHsx1Mz0H7k51r1nPIan_tajabw0SPoyAJ-_NVC1yKG7V4Q2JwKA8ri_zfF2-HfVLMxSeY81BQ5d2zxf9idQw5DhAI9rzMm_OG3Sv5vG14eKo_XCbsY68dUuQuoYiH0ehXrRuKTC2MyxPMXWFt1bY-gcDmC6QA_lmCrBKpMngROIz7gZJQUg_4o42CEQPrX512tnqzKyoGPwgh916FKTg" alt="Burgundy satin slip nightwear dress" class="w-full h-full object-cover object-top transition-transform duration-surface-enter group-hover:scale-105">
+              </div>
+              <div class="p-3 md:p-gutter-md flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg md:text-headline-md text-light-on-surface">Nightwear</h3>
+                <p class="font-body text-label-sm md:text-body-md text-light-on-surface-variant">Silky slips &amp; piped pajama sets</p>
+              </div>
+            </a>
+            <a href="#shop" data-category-jump="loungewear" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="reveal h-full rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden flex flex-col transition-colors duration-state-change hover:border-burgundy hover:bg-baby-pink-soft group" style="--d:0.24s">
+              <div class="aspect-[3/4] sm:aspect-[4/3] overflow-hidden bg-light-surface-container">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgmBUDpMd0VVXV2tQfAtCxzjjdQRoCvHoWJyNZCgW94EfjYyJh2a9ml7t3XqdhanZb1GfrHTirobHS-xiox92XfvHW-M4RQm7NqY7w1tqRHArluU83eGyafkzfOx1V-7XjuFBHB8q73I1wJGLNnuQ-wExUQuGUzWqIMNUyZP81HGPbFJIB0f_Rinz0QTG-Jpy8UAk89iVoRoffHKEVLwUvjzikfzMk57I1PgXd0FI7zyd7NfIGbRoGCw" alt="Black modal two-piece loungewear set" class="w-full h-full object-cover object-top transition-transform duration-surface-enter group-hover:scale-105">
+              </div>
+              <div class="p-3 md:p-gutter-md flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-title-lg md:text-headline-md text-light-on-surface">Loungewear</h3>
+                <p class="font-body text-label-sm md:text-body-md text-light-on-surface-variant">Modal two-pieces &amp; cropped hoodies</p>
+              </div>
+            </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <section id="shop" class="py-gutter-xl md:py-section bg-light-surface-container border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col gap-gutter-xl">
+        <div class="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface">The Edit</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Showing <span id="visible-count" class="tabular-nums font-label text-light-on-surface">8</span> pieces in our signature colors.</p>
+          </div>
+          <div id="chips" class="flex items-center gap-gutter-sm overflow-x-auto -mx-gutter-md px-gutter-md lg:mx-0 lg:px-0 pb-1 lg:flex-wrap" role="group" aria-label="Filter by category">
+            <button data-filter="all" aria-pressed="true" type="button" class="filter-chip shrink-0 whitespace-nowrap inline-flex items-center justify-center rounded-full bg-burgundy text-on-burgundy px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change">All Pieces</button>
+            <button data-filter="basic-tops" aria-pressed="false" type="button" class="filter-chip shrink-0 whitespace-nowrap inline-flex items-center justify-center rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change hover:bg-baby-pink-soft hover:border-burgundy">Basic Tops</button>
+            <button data-filter="tank-tops" aria-pressed="false" type="button" class="filter-chip shrink-0 whitespace-nowrap inline-flex items-center justify-center rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change hover:bg-baby-pink-soft hover:border-burgundy">Tank Tops</button>
+            <button data-filter="nightwear" aria-pressed="false" type="button" class="filter-chip shrink-0 whitespace-nowrap inline-flex items-center justify-center rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change hover:bg-baby-pink-soft hover:border-burgundy">Nightwear</button>
+            <button data-filter="loungewear" aria-pressed="false" type="button" class="filter-chip shrink-0 whitespace-nowrap inline-flex items-center justify-center rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change hover:bg-baby-pink-soft hover:border-burgundy">Loungewear</button>
+          </div>
+        </div>
+        <div id="product-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-gutter-lg items-stretch">
+            <article data-category="basic-tops" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card reveal h-full rounded-md bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-burgundy">
+              <div>
+                <div class="relative aspect-[3/4] bg-light-surface-container-low overflow-hidden group">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC34rGdBatbbRoewlEkG_eYsKEcf9xVr-5jW8rStjwTdfz3hX2QGSnmEbzDq1VURluF1lGpEz_h4-3H7ops3XarkDtLNHkXmiCPmdUQ2-hdBI3mwrSO5_3b9srg1Irhf1N3PQm63dLSB_SZdIQ_gcFWlxps1CaQW6YqAjtNETkmOVB6x_LWs1vZ8kxtcmbzgS86mTzXvcHSMOkQS4JJZ-TM2F4GqzmhTJvOWiRH-jVoMQ9deAfNXw" alt="Velvet-Soft Baby Tee in Baby Pink" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <button type="button" aria-label="Save Velvet-Soft Baby Tee" class="wishlist-toggle absolute top-2 right-2 md:top-3 md:right-3 w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:text-burgundy hover:border-burgundy transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <div class="p-3 md:p-gutter-md flex flex-col gap-gutter-xs">
+                  <header class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <h3 class="font-title text-body-md md:text-title-md text-light-on-surface">Velvet-Soft Baby Tee</h3>
+                      <p class="font-body text-label-sm md:text-body-md text-light-on-surface-variant">Basic Tops • Baby Pink</p>
+                    </div>
+                    <span class="font-label text-label-sm text-burgundy tabular-nums shrink-0">$28</span>
+                  </header>
+                </div>
+              </div>
+              <footer class="px-3 pb-3 md:px-gutter-md md:pb-gutter-md pt-gutter-xs">
+                <button type="button" data-add-to-bag data-id="velvet-baby-tee" data-name="Velvet-Soft Baby Tee" data-color="Baby Pink" data-price="28" data-img="https://lh3.googleusercontent.com/aida/ALJJyrC34rGdBatbbRoewlEkG_eYsKEcf9xVr-5jW8rStjwTdfz3hX2QGSnmEbzDq1VURluF1lGpEz_h4-3H7ops3XarkDtLNHkXmiCPmdUQ2-hdBI3mwrSO5_3b9srg1Irhf1N3PQm63dLSB_SZdIQ_gcFWlxps1CaQW6YqAjtNETkmOVB6x_LWs1vZ8kxtcmbzgS86mTzXvcHSMOkQS4JJZ-TM2F4GqzmhTJvOWiRH-jVoMQ9deAfNXw" class="w-full inline-flex items-center justify-center rounded-full bg-black text-on-black px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-burgundy hover:text-on-burgundy active:scale-95">
+                  Add to Bag
+                </button>
+              </footer>
+            </article>
+            <article data-category="basic-tops" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card reveal h-full rounded-md bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-burgundy">
+              <div>
+                <div class="relative aspect-[3/4] bg-light-surface-container-low overflow-hidden group">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAOanFkUNrfpVuGxUW6mevjHdC_wc8n1cDKE1NkQVO1T_79o6hCEDO-6sj2yukNiezL4fsslqU1lDMn_DAEAFloK7Ihnis_7Do_PwQ0u10WXNJA30C_GgL0QlW2BogryWvuHDPsOfBigSYmW3z0afNhq6lTc9RUQChmW7WsR-SkFa4217Nj4NVHc6xy2Cx7S5xwHffZG0mQ5N0c-dBUHyPHOJrowXv2HAYgqIcU1sqFHnP9X580ons-" alt="Sculpted Long-Sleeve Top in Black" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <button type="button" aria-label="Save Sculpted Long-Sleeve Top" class="wishlist-toggle absolute top-2 right-2 md:top-3 md:right-3 w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:text-burgundy hover:border-burgundy transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <div class="p-3 md:p-gutter-md flex flex-col gap-gutter-xs">
+                  <header class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <h3 class="font-title text-body-md md:text-title-md text-light-on-surface">Sculpted Long-Sleeve Top</h3>
+                      <p class="font-body text-label-sm md:text-body-md text-light-on-surface-variant">Basic Tops • Black</p>
+                    </div>
+                    <span class="font-label text-label-sm text-burgundy tabular-nums shrink-0">$36</span>
+                  </header>
+                </div>
+              </div>
+              <footer class="px-3 pb-3 md:px-gutter-md md:pb-gutter-md pt-gutter-xs">
+                <button type="button" data-add-to-bag data-id="sculpted-long-sleeve" data-name="Sculpted Long-Sleeve Top" data-color="Black" data-price="36" data-img="https://lh3.googleusercontent.com/aida/ALJJyrAOanFkUNrfpVuGxUW6mevjHdC_wc8n1cDKE1NkQVO1T_79o6hCEDO-6sj2yukNiezL4fsslqU1lDMn_DAEAFloK7Ihnis_7Do_PwQ0u10WXNJA30C_GgL0QlW2BogryWvuHDPsOfBigSYmW3z0afNhq6lTc9RUQChmW7WsR-SkFa4217Nj4NVHc6xy2Cx7S5xwHffZG0mQ5N0c-dBUHyPHOJrowXv2HAYgqIcU1sqFHnP9X580ons-" class="w-full inline-flex items-center justify-center rounded-full bg-black text-on-black px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-burgundy hover:text-on-burgundy active:scale-95">
+                  Add to Bag
+                </button>
+              </footer>
+            </article>
+            <article data-category="tank-tops" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card reveal h-full rounded-md bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-burgundy">
+              <div>
+                <div class="relative aspect-[3/4] bg-light-surface-container-low overflow-hidden group">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCb5qDorS2e9P0vY84a9iu0SC-1FodkBC62M_MZs9j7hyBdzmZGViGqGh-bxlxevwUXuOukPK1nrRxzXWii7VfnZ3xFd-lUoawvgbdKxW-g6k8COI1980lBr79Dwu7VDmezDURBLkU3tRn9CC0HH3qeginTicfjoTNfTt8-NT5h60uytiEuSfPjq6oVv5TJQPJ84ANh_MzyPOh4zqlIwrpLYrSA991T1dYIfigCrSvdvWAW4OU09D2Upj0" alt="Everyday Ribbed Tank in Burgundy" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <button type="button" aria-label="Save Everyday Ribbed Tank" class="wishlist-toggle absolute top-2 right-2 md:top-3 md:right-3 w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:text-burgundy hover:border-burgundy transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <div class="p-3 md:p-gutter-md flex flex-col gap-gutter-xs">
+                  <header class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <h3 class="font-title text-body-md md:text-title-md text-light-on-surface">Everyday Ribbed Tank</h3>
+                      <p class="font-body text-label-sm md:text-body-md text-light-on-surface-variant">Tank Tops • Burgundy</p>
+                    </div>
+                    <span class="font-label text-label-sm text-burgundy tabular-nums shrink-0">$24</span>
+                  </header>
+                </div>
+              </div>
+              <footer class="px-3 pb-3 md:px-gutter-md md:pb-gutter-md pt-gutter-xs">
+                <button type="button" data-add-to-bag data-id="everyday-ribbed-tank" data-name="Everyday Ribbed Tank" data-color="Burgundy" data-price="24" data-img="https://lh3.googleusercontent.com/aida/ALJJyrCb5qDorS2e9P0vY84a9iu0SC-1FodkBC62M_MZs9j7hyBdzmZGViGqGh-bxlxevwUXuOukPK1nrRxzXWii7VfnZ3xFd-lUoawvgbdKxW-g6k8COI1980lBr79Dwu7VDmezDURBLkU3tRn9CC0HH3qeginTicfjoTNfTt8-NT5h60uytiEuSfPjq6oVv5TJQPJ84ANh_MzyPOh4zqlIwrpLYrSA991T1dYIfigCrSvdvWAW4OU09D2Upj0" class="w-full inline-flex items-center justify-center rounded-full bg-black text-on-black px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-burgundy hover:text-on-burgundy active:scale-95">
+                  Add to Bag
+                </button>
+              </footer>
+            </article>
+            <article data-category="tank-tops" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card reveal h-full rounded-md bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-burgundy">
+              <div>
+                <div class="relative aspect-[3/4] bg-light-surface-container-low overflow-hidden group">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAxJcvohWSNRWdzt_QsNPFpr5mCcIQtkPCZpwuViXpdI8TaJSUx0akM2PCasDgJoTQ2xR3EP084GEQpf6ZaT21jcUAD9B47fRkD7MGwD14eMQ4jW54is_Lz1uDbVtK29PVioPvO73tKznQSfj8fEKE8nmXY4DZZSac0JokSYujp_YUzJwAC1FybkJtRqXLHZVnDEv4vQLTCtZlLcBqqHH2XyKlOEbO7VAxvtZShF_NY__4HM6G5Btnmw" alt="Satin-Trim Halter Tank in Baby Pink" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <button type="button" aria-label="Save Satin-Trim Halter Tank" class="wishlist-toggle absolute top-2 right-2 md:top-3 md:right-3 w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:text-burgundy hover:border-burgundy transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <div class="p-3 md:p-gutter-md flex flex-col gap-gutter-xs">
+                  <header class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <h3 class="font-title text-body-md md:text-title-md text-light-on-surface">Satin-Trim Halter Tank</h3>
+                      <p class="font-body text-label-sm md:text-body-md text-light-on-surface-variant">Tank Tops • Baby Pink</p>
+                    </div>
+                    <span class="font-label text-label-sm text-burgundy tabular-nums shrink-0">$30</span>
+                  </header>
+                </div>
+              </div>
+              <footer class="px-3 pb-3 md:px-gutter-md md:pb-gutter-md pt-gutter-xs">
+                <button type="button" data-add-to-bag data-id="satin-halter-tank" data-name="Satin-Trim Halter Tank" data-color="Baby Pink" data-price="30" data-img="https://lh3.googleusercontent.com/aida/ALJJyrAAxJcvohWSNRWdzt_QsNPFpr5mCcIQtkPCZpwuViXpdI8TaJSUx0akM2PCasDgJoTQ2xR3EP084GEQpf6ZaT21jcUAD9B47fRkD7MGwD14eMQ4jW54is_Lz1uDbVtK29PVioPvO73tKznQSfj8fEKE8nmXY4DZZSac0JokSYujp_YUzJwAC1FybkJtRqXLHZVnDEv4vQLTCtZlLcBqqHH2XyKlOEbO7VAxvtZShF_NY__4HM6G5Btnmw" class="w-full inline-flex items-center justify-center rounded-full bg-black text-on-black px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-burgundy hover:text-on-burgundy active:scale-95">
+                  Add to Bag
+                </button>
+              </footer>
+            </article>
+            <article data-category="nightwear" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card reveal h-full rounded-md bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-burgundy">
+              <div>
+                <div class="relative aspect-[3/4] bg-light-surface-container-low overflow-hidden group">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5-ywRlxxcEmDTFpZu0o2A0tWXa0xDdMS8OQHsx1Mz0H7k51r1nPIan_tajabw0SPoyAJ-_NVC1yKG7V4Q2JwKA8ri_zfF2-HfVLMxSeY81BQ5d2zxf9idQw5DhAI9rzMm_OG3Sv5vG14eKo_XCbsY68dUuQuoYiH0ehXrRuKTC2MyxPMXWFt1bY-gcDmC6QA_lmCrBKpMngROIz7gZJQUg_4o42CEQPrX512tnqzKyoGPwgh916FKTg" alt="Burgundy Silk-Touch Slip" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <button type="button" aria-label="Save Burgundy Silk-Touch Slip" class="wishlist-toggle absolute top-2 right-2 md:top-3 md:right-3 w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:text-burgundy hover:border-burgundy transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <div class="p-3 md:p-gutter-md flex flex-col gap-gutter-xs">
+                  <header class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <h3 class="font-title text-body-md md:text-title-md text-light-on-surface">Burgundy Silk-Touch Slip</h3>
+                      <p class="font-body text-label-sm md:text-body-md text-light-on-surface-variant">Nightwear • Burgundy</p>
+                    </div>
+                    <span class="font-label text-label-sm text-burgundy tabular-nums shrink-0">$54</span>
+                  </header>
+                </div>
+              </div>
+              <footer class="px-3 pb-3 md:px-gutter-md md:pb-gutter-md pt-gutter-xs">
+                <button type="button" data-add-to-bag data-id="burgundy-silk-slip" data-name="Burgundy Silk-Touch Slip" data-color="Burgundy" data-price="54" data-img="https://lh3.googleusercontent.com/aida/ALJJyrC5-ywRlxxcEmDTFpZu0o2A0tWXa0xDdMS8OQHsx1Mz0H7k51r1nPIan_tajabw0SPoyAJ-_NVC1yKG7V4Q2JwKA8ri_zfF2-HfVLMxSeY81BQ5d2zxf9idQw5DhAI9rzMm_OG3Sv5vG14eKo_XCbsY68dUuQuoYiH0ehXrRuKTC2MyxPMXWFt1bY-gcDmC6QA_lmCrBKpMngROIz7gZJQUg_4o42CEQPrX512tnqzKyoGPwgh916FKTg" class="w-full inline-flex items-center justify-center rounded-full bg-black text-on-black px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-burgundy hover:text-on-burgundy active:scale-95">
+                  Add to Bag
+                </button>
+              </footer>
+            </article>
+            <article data-category="nightwear" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card reveal h-full rounded-md bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-burgundy">
+              <div>
+                <div class="relative aspect-[3/4] bg-light-surface-container-low overflow-hidden group">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA5G__98kqBpxetdTwbfybWdCJDNJLI0dqCID22JXUnz3WN7c-fwdlD5AHhleEcsk9hT6_hegsQQJEmnIsfp3HPAiXp5ER4wt4yaojV_Mlir-D5Ux008ep5vXKq02E733te7YCJAQmQJkl4ReK85HlAPVpNeoyCm_IfFwy7WpY08xUdnK12ZpHUf0zHx28XImFoow6UqkM8T73FYu6ULOSuSiahXGUuLtKec5Q0mlvi0nXU_tyPDXSX" alt="Blush Piping Sleep Set in Baby Pink" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <button type="button" aria-label="Save Blush Piping Sleep Set" class="wishlist-toggle absolute top-2 right-2 md:top-3 md:right-3 w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:text-burgundy hover:border-burgundy transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <div class="p-3 md:p-gutter-md flex flex-col gap-gutter-xs">
+                  <header class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <h3 class="font-title text-body-md md:text-title-md text-light-on-surface">Blush Piping Sleep Set</h3>
+                      <p class="font-body text-label-sm md:text-body-md text-light-on-surface-variant">Nightwear • Baby Pink</p>
+                    </div>
+                    <span class="font-label text-label-sm text-burgundy tabular-nums shrink-0">$58</span>
+                  </header>
+                </div>
+              </div>
+              <footer class="px-3 pb-3 md:px-gutter-md md:pb-gutter-md pt-gutter-xs">
+                <button type="button" data-add-to-bag data-id="blush-piping-sleep-set" data-name="Blush Piping Sleep Set" data-color="Baby Pink" data-price="58" data-img="https://lh3.googleusercontent.com/aida/ALJJyrA5G__98kqBpxetdTwbfybWdCJDNJLI0dqCID22JXUnz3WN7c-fwdlD5AHhleEcsk9hT6_hegsQQJEmnIsfp3HPAiXp5ER4wt4yaojV_Mlir-D5Ux008ep5vXKq02E733te7YCJAQmQJkl4ReK85HlAPVpNeoyCm_IfFwy7WpY08xUdnK12ZpHUf0zHx28XImFoow6UqkM8T73FYu6ULOSuSiahXGUuLtKec5Q0mlvi0nXU_tyPDXSX" class="w-full inline-flex items-center justify-center rounded-full bg-black text-on-black px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-burgundy hover:text-on-burgundy active:scale-95">
+                  Add to Bag
+                </button>
+              </footer>
+            </article>
+            <article data-category="loungewear" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card reveal h-full rounded-md bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-burgundy">
+              <div>
+                <div class="relative aspect-[3/4] bg-light-surface-container-low overflow-hidden group">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDgmBUDpMd0VVXV2tQfAtCxzjjdQRoCvHoWJyNZCgW94EfjYyJh2a9ml7t3XqdhanZb1GfrHTirobHS-xiox92XfvHW-M4RQm7NqY7w1tqRHArluU83eGyafkzfOx1V-7XjuFBHB8q73I1wJGLNnuQ-wExUQuGUzWqIMNUyZP81HGPbFJIB0f_Rinz0QTG-Jpy8UAk89iVoRoffHKEVLwUvjzikfzMk57I1PgXd0FI7zyd7NfIGbRoGCw" alt="Midnight Modal Lounge Set in Black" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <button type="button" aria-label="Save Midnight Modal Lounge Set" class="wishlist-toggle absolute top-2 right-2 md:top-3 md:right-3 w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:text-burgundy hover:border-burgundy transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <div class="p-3 md:p-gutter-md flex flex-col gap-gutter-xs">
+                  <header class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <h3 class="font-title text-body-md md:text-title-md text-light-on-surface">Midnight Modal Lounge Set</h3>
+                      <p class="font-body text-label-sm md:text-body-md text-light-on-surface-variant">Loungewear • Black</p>
+                    </div>
+                    <span class="font-label text-label-sm text-burgundy tabular-nums shrink-0">$64</span>
+                  </header>
+                </div>
+              </div>
+              <footer class="px-3 pb-3 md:px-gutter-md md:pb-gutter-md pt-gutter-xs">
+                <button type="button" data-add-to-bag data-id="midnight-modal-set" data-name="Midnight Modal Lounge Set" data-color="Black" data-price="64" data-img="https://lh3.googleusercontent.com/aida/ALJJyrDgmBUDpMd0VVXV2tQfAtCxzjjdQRoCvHoWJyNZCgW94EfjYyJh2a9ml7t3XqdhanZb1GfrHTirobHS-xiox92XfvHW-M4RQm7NqY7w1tqRHArluU83eGyafkzfOx1V-7XjuFBHB8q73I1wJGLNnuQ-wExUQuGUzWqIMNUyZP81HGPbFJIB0f_Rinz0QTG-Jpy8UAk89iVoRoffHKEVLwUvjzikfzMk57I1PgXd0FI7zyd7NfIGbRoGCw" class="w-full inline-flex items-center justify-center rounded-full bg-black text-on-black px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-burgundy hover:text-on-burgundy active:scale-95">
+                  Add to Bag
+                </button>
+              </footer>
+            </article>
+            <article data-category="loungewear" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="product-card reveal h-full rounded-md bg-light-surface border border-light-outline-variant overflow-hidden flex flex-col justify-between transition-colors duration-state-change hover:border-burgundy">
+              <div>
+                <div class="relative aspect-[3/4] bg-light-surface-container-low overflow-hidden group">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBgQLPhQX1Wkhli3bXNp_SOTlymn_DdhqdY3W-H7kAxwBYkHtJQhWgZwMZamOOB1OZu17jN2AuaQBMI94aER9Bj_2ZoyaZC96iCyVyLda0ZHE8ju1ywjJpMQ_vUK7Qa4SR7MOmasfmSTAtsE12Z2YzuAyCbp0xYPLgnnz2kCHLJwUu-FXM0qQ2rNRabDDFXzjTAnoiOJvLAbP-En5dDr5-k7mVDHSlcBZy_4GQOxbqQRB1BqyuIh_t8xRs" alt="Cropped Cloud Hoodie in Burgundy" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+                  <button type="button" aria-label="Save Cropped Cloud Hoodie" class="wishlist-toggle absolute top-2 right-2 md:top-3 md:right-3 w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center text-light-on-surface hover:text-burgundy hover:border-burgundy transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                  </button>
+                </div>
+                <div class="p-3 md:p-gutter-md flex flex-col gap-gutter-xs">
+                  <header class="flex items-start justify-between gap-gutter-sm">
+                    <div>
+                      <h3 class="font-title text-body-md md:text-title-md text-light-on-surface">Cropped Cloud Hoodie</h3>
+                      <p class="font-body text-label-sm md:text-body-md text-light-on-surface-variant">Loungewear • Burgundy</p>
+                    </div>
+                    <span class="font-label text-label-sm text-burgundy tabular-nums shrink-0">$52</span>
+                  </header>
+                </div>
+              </div>
+              <footer class="px-3 pb-3 md:px-gutter-md md:pb-gutter-md pt-gutter-xs">
+                <button type="button" data-add-to-bag data-id="cropped-cloud-hoodie" data-name="Cropped Cloud Hoodie" data-color="Burgundy" data-price="52" data-img="https://lh3.googleusercontent.com/aida/ALJJyrCBgQLPhQX1Wkhli3bXNp_SOTlymn_DdhqdY3W-H7kAxwBYkHtJQhWgZwMZamOOB1OZu17jN2AuaQBMI94aER9Bj_2ZoyaZC96iCyVyLda0ZHE8ju1ywjJpMQ_vUK7Qa4SR7MOmasfmSTAtsE12Z2YzuAyCbp0xYPLgnnz2kCHLJwUu-FXM0qQ2rNRabDDFXzjTAnoiOJvLAbP-En5dDr5-k7mVDHSlcBZy_4GQOxbqQRB1BqyuIh_t8xRs" class="w-full inline-flex items-center justify-center rounded-full bg-black text-on-black px-gutter-md py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-burgundy hover:text-on-burgundy active:scale-95">
+                  Add to Bag
+                </button>
+              </footer>
+            </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brand Palette -->
+    <section id="story" class="py-gutter-xl md:py-section bg-black text-on-black">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <span class="reveal font-label text-label-sm text-baby-pink uppercase">The Vicky's Vogue Standard</span>
+          <h2 class="reveal font-headline text-headline-lg-mobile md:text-headline-lg text-on-black text-balance">Three signature shades. Zero guesswork in your closet.</h2>
+          <p class="reveal font-body text-body-lg text-baby-pink-soft max-w-prose text-pretty">Every Vicky's Vogue piece is dyed to match across our Baby Pink, Black, and Burgundy palette—so your morning ribbed tank pairs effortlessly with your favorite lounge pants or satin slip.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md pt-gutter-sm">
+            <div class="reveal rounded-md bg-burgundy text-on-burgundy p-gutter-md flex flex-col gap-gutter-xs"><span class="font-title text-title-md">Burgundy</span><span class="font-body text-body-md text-burgundy-tint">Rich wine tones for statement tanks &amp; evening slips.</span></div>
+            <div class="reveal rounded-md bg-baby-pink text-on-baby-pink p-gutter-md flex flex-col gap-gutter-xs" style="--d:.1s"><span class="font-title text-title-md">Baby Pink</span><span class="font-body text-body-md">Soft blush modal tees &amp; piped sleepwear.</span></div>
+            <div class="reveal rounded-md bg-light-surface text-light-on-surface p-gutter-md flex flex-col gap-gutter-xs" style="--d:.2s"><span class="font-title text-title-md">Black</span><span class="font-body text-body-md text-light-on-surface-variant">Crisp everyday basics &amp; sculpted lounge sets.</span></div>
+          </div>
+        </div>
+        <div class="reveal lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="rounded-xl overflow-hidden border border-burgundy"><img src="https://lh3.googleusercontent.com/aida/ALJJyrA5G__98kqBpxetdTwbfybWdCJDNJLI0dqCID22JXUnz3WN7c-fwdlD5AHhleEcsk9hT6_hegsQQJEmnIsfp3HPAiXp5ER4wt4yaojV_Mlir-D5Ux008ep5vXKq02E733te7YCJAQmQJkl4ReK85HlAPVpNeoyCm_IfFwy7WpY08xUdnK12ZpHUf0zHx28XImFoow6UqkM8T73FYu6ULOSuSiahXGUuLtKec5Q0mlvi0nXU_tyPDXSX" alt="Vicky's Vogue baby pink sleepwear set" class="w-full aspect-[4/3] object-cover object-top" loading="lazy"></div>
+          <div class="flex items-center justify-between text-baby-pink-soft"><span class="font-label text-label-sm">Breathable Modal &amp; Satin</span><span class="font-label text-label-sm">Sizes XS – XL</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="py-gutter-xl md:py-section bg-light-surface overflow-hidden">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="reveal lg:col-span-5">
+          <div class="relative max-w-sm mx-auto lg:max-w-none pb-6">
+            <div class="rounded-xl overflow-hidden border border-light-outline-variant"><img src="https://lh3.googleusercontent.com/aida/ALJJyrCb5qDorS2e9P0vY84a9iu0SC-1FodkBC62M_MZs9j7hyBdzmZGViGqGh-bxlxevwUXuOukPK1nrRxzXWii7VfnZ3xFd-lUoawvgbdKxW-g6k8COI1980lBr79Dwu7VDmezDURBLkU3tRn9CC0HH3qeginTicfjoTNfTt8-NT5h60uytiEuSfPjq6oVv5TJQPJ84ANh_MzyPOh4zqlIwrpLYrSA991T1dYIfigCrSvdvWAW4OU09D2Upj0" alt="Vicky's Vogue burgundy ribbed tank" class="w-full aspect-[4/5] object-cover object-top" loading="lazy"></div>
+            <div class="float absolute bottom-0 right-2 md:-right-5 bg-baby-pink text-on-baby-pink rounded-md px-5 py-4 border border-light-outline-variant">
+              <p class="font-headline text-headline-md leading-none"><span data-count="4800">0</span>+</p>
+              <p class="font-label text-label-sm mt-1">happy customers</p>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+          <h2 class="reveal font-headline text-headline-lg-mobile md:text-headline-lg text-balance">About Vicky's Vogue</h2>
+          <p class="reveal font-body text-body-lg text-light-on-surface-variant max-w-prose" style="--d:.1s">Vicky's Vogue started with one frustration: basics that looked good on the hanger and gave up after three washes. We design soft, well-cut pieces for the moments in between, like the school run, a slow Sunday and the last hour before sleep.</p>
+          <p class="reveal font-body text-body-lg text-light-on-surface-variant max-w-prose" style="--d:.15s">Everything is dyed in three shades only. Baby pink, black and burgundy mix with each other, so every piece you own works with every other piece.</p>
+          <div class="reveal grid grid-cols-3 gap-3 md:gap-gutter-md" style="--d:.2s">
+            <div class="rounded-md bg-burgundy text-on-burgundy p-3 md:p-gutter-md"><p class="font-headline text-headline-md"><span data-count="3">0</span></p><p class="font-label text-label-sm text-burgundy-tint">signature shades</p></div>
+            <div class="rounded-md bg-baby-pink text-on-baby-pink p-3 md:p-gutter-md"><p class="font-headline text-headline-md"><span data-count="30">0</span></p><p class="font-label text-label-sm">day easy returns</p></div>
+            <div class="rounded-md bg-black text-on-black p-3 md:p-gutter-md"><p class="font-headline text-headline-md"><span data-count="5">0</span></p><p class="font-label text-label-sm">sizes, XS to XL</p></div>
+          </div>
+          <ul class="reveal grid sm:grid-cols-2 gap-gutter-md font-body text-body-md" style="--d:.25s">
+            <li class="flex gap-3"><span class="material-symbols-outlined text-burgundy" aria-hidden="true">check_circle</span>Breathable modal and satin fabrics</li>
+            <li class="flex gap-3"><span class="material-symbols-outlined text-burgundy" aria-hidden="true">check_circle</span>Colors that stay rich after washing</li>
+            <li class="flex gap-3"><span class="material-symbols-outlined text-burgundy" aria-hidden="true">check_circle</span>Cuts tested on real body types</li>
+            <li class="flex gap-3"><span class="material-symbols-outlined text-burgundy" aria-hidden="true">check_circle</span>Careful packaging, fast dispatch</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews" class="py-gutter-xl md:py-section bg-baby-pink-soft border-t border-light-outline-variant overflow-hidden">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin reveal flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-balance">What our customers say</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant">Hover or touch to pause.</p>
+        </div>
+        <div class="flex items-center gap-3 bg-light-surface rounded-md border border-light-outline-variant px-5 py-3 self-start">
+          <p class="font-headline text-headline-md text-burgundy">4.9</p>
+          <div><div class="text-burgundy leading-none" aria-label="5 out of 5 stars">★★★★★</div><p class="font-label text-label-sm text-light-on-surface-variant">10 customer reviews</p></div>
+        </div>
+      </div>
+      <div class="flex flex-col gap-4 md:gap-gutter-lg">
+        <div class="marquee fade-edges"><div class="track" style="--t:55s"><div class="flex shrink-0"><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“The ribbed tank is the softest I own. It kept its shape and color after many washes.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">A</span><span class="font-label text-label-sm text-light-on-surface">Amaka O.<span class="block text-light-on-surface-variant">Lagos • Verified buyer</span></span></figcaption></figure><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“The burgundy silk-touch slip is stunning. I wore it for my anniversary and got compliments all night.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">T</span><span class="font-label text-label-sm text-light-on-surface">Tolu A.<span class="block text-light-on-surface-variant">Abuja • Verified buyer</span></span></figcaption></figure><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“The lounge set is my work-from-home uniform now. Soft, warm and never looks lazy.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">C</span><span class="font-label text-label-sm text-light-on-surface">Chioma E.<span class="block text-light-on-surface-variant">Port Harcourt • Verified buyer</span></span></figcaption></figure><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“Fast delivery and the baby pink tee fits exactly like the size guide says.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">Z</span><span class="font-label text-label-sm text-light-on-surface">Zainab B.<span class="block text-light-on-surface-variant">Kano • Verified buyer</span></span></figcaption></figure><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“I bought the sleep set as a gift and my sister has not stopped talking about it.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">I</span><span class="font-label text-label-sm text-light-on-surface">Ifeoma N.<span class="block text-light-on-surface-variant">Enugu • Verified buyer</span></span></figcaption></figure></div><div class="flex shrink-0" aria-hidden="true"><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“The ribbed tank is the softest I own. It kept its shape and color after many washes.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">A</span><span class="font-label text-label-sm text-light-on-surface">Amaka O.<span class="block text-light-on-surface-variant">Lagos • Verified buyer</span></span></figcaption></figure><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“The burgundy silk-touch slip is stunning. I wore it for my anniversary and got compliments all night.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">T</span><span class="font-label text-label-sm text-light-on-surface">Tolu A.<span class="block text-light-on-surface-variant">Abuja • Verified buyer</span></span></figcaption></figure><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“The lounge set is my work-from-home uniform now. Soft, warm and never looks lazy.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">C</span><span class="font-label text-label-sm text-light-on-surface">Chioma E.<span class="block text-light-on-surface-variant">Port Harcourt • Verified buyer</span></span></figcaption></figure><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“Fast delivery and the baby pink tee fits exactly like the size guide says.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">Z</span><span class="font-label text-label-sm text-light-on-surface">Zainab B.<span class="block text-light-on-surface-variant">Kano • Verified buyer</span></span></figcaption></figure><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“I bought the sleep set as a gift and my sister has not stopped talking about it.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">I</span><span class="font-label text-label-sm text-light-on-surface">Ifeoma N.<span class="block text-light-on-surface-variant">Enugu • Verified buyer</span></span></figcaption></figure></div></div></div>
+        <div class="marquee fade-edges"><div class="track rev" style="--t:60s"><div class="flex shrink-0"><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“Great quality for the price. The black long-sleeve top goes with everything.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">B</span><span class="font-label text-label-sm text-light-on-surface">Bisola K.<span class="block text-light-on-surface-variant">Ibadan • Verified buyer</span></span></figcaption></figure><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“The cropped hoodie is so cozy. I ordered a second one in another color.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">H</span><span class="font-label text-label-sm text-light-on-surface">Halima S.<span class="block text-light-on-surface-variant">Abuja • Verified buyer</span></span></figcaption></figure><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“Neat packaging and the fabric feels expensive. Customer service replied within minutes.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">N</span><span class="font-label text-label-sm text-light-on-surface">Ngozi U.<span class="block text-light-on-surface-variant">Lagos • Verified buyer</span></span></figcaption></figure><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“Every piece matches. Mixing the halter tank with the lounge set takes zero effort.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">T</span><span class="font-label text-label-sm text-light-on-surface">Temi D.<span class="block text-light-on-surface-variant">Lagos • Verified buyer</span></span></figcaption></figure><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“Easy returns made me confident to order. I ended up keeping everything.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">S</span><span class="font-label text-label-sm text-light-on-surface">Sarah M.<span class="block text-light-on-surface-variant">Benin City • Verified buyer</span></span></figcaption></figure></div><div class="flex shrink-0" aria-hidden="true"><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“Great quality for the price. The black long-sleeve top goes with everything.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">B</span><span class="font-label text-label-sm text-light-on-surface">Bisola K.<span class="block text-light-on-surface-variant">Ibadan • Verified buyer</span></span></figcaption></figure><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“The cropped hoodie is so cozy. I ordered a second one in another color.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">H</span><span class="font-label text-label-sm text-light-on-surface">Halima S.<span class="block text-light-on-surface-variant">Abuja • Verified buyer</span></span></figcaption></figure><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“Neat packaging and the fabric feels expensive. Customer service replied within minutes.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">N</span><span class="font-label text-label-sm text-light-on-surface">Ngozi U.<span class="block text-light-on-surface-variant">Lagos • Verified buyer</span></span></figcaption></figure><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“Every piece matches. Mixing the halter tank with the lounge set takes zero effort.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">T</span><span class="font-label text-label-sm text-light-on-surface">Temi D.<span class="block text-light-on-surface-variant">Lagos • Verified buyer</span></span></figcaption></figure><figure class="shrink-0 w-[260px] md:w-[340px] mr-4 md:mr-6 bg-light-surface rounded-md border border-light-outline-variant p-5 flex flex-col gap-3">
+<div class="text-burgundy tracking-widest" aria-label="5 stars">★★★★★</div>
+<blockquote class="font-body text-body-md text-light-on-surface">“Easy returns made me confident to order. I ended up keeping everything.”</blockquote>
+<figcaption class="flex items-center gap-3 mt-auto"><span class="w-9 h-9 rounded-full bg-baby-pink text-on-baby-pink flex items-center justify-center font-label">S</span><span class="font-label text-label-sm text-light-on-surface">Sarah M.<span class="block text-light-on-surface-variant">Benin City • Verified buyer</span></span></figcaption></figure></div></div></div>
+      </div>
+    </section>
+
+    <!-- Club -->
+    <section id="club" class="py-gutter-xl md:py-section bg-light-surface border-t border-light-outline-variant">
+      <div class="reveal max-w-3xl mx-auto px-gutter-md md:px-page-margin text-center flex flex-col items-center gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-balance">Join the Vicky's Vogue Club</h2>
+        <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">Get 15% off your first order plus early access to limited Baby Pink and Burgundy restocks.</p>
+        <form id="club-form" class="w-full max-w-md flex flex-col sm:flex-row items-stretch gap-gutter-sm pt-gutter-xs">
+          <label for="club-email" class="sr-only">Email address</label>
+          <input id="club-email" type="email" required autocomplete="email" placeholder="you@example.com" class="flex-1 rounded-full bg-light-surface border border-light-outline-variant px-gutter-lg py-3 font-body text-body-md placeholder:text-light-on-surface-variant focus:border-burgundy focus:ring-1 focus:ring-burgundy">
+          <button type="submit" class="rounded-full bg-burgundy text-on-burgundy px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-black hover:text-on-black shrink-0">Join the Club</button>
+        </form>
+        <p id="club-thanks" hidden class="pop font-label text-label-sm text-burgundy">Welcome to Vicky's Vogue! Use code VOGUE15 for 15% off your first order.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-baby-pink-soft border-t border-light-outline-variant py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-xs"><span class="font-headline text-title-lg">Vicky's Vogue</span><p class="font-body text-body-md text-light-on-surface-variant">Cute basic tops, tank tops, nightwear &amp; loungewear.</p></div>
+      <div class="flex flex-wrap items-center gap-x-gutter-lg gap-y-2">
+        <a href="#collections" class="font-label text-label-lg text-light-on-surface-variant hover:text-burgundy">Collections</a>
+        <a href="#shop" class="font-label text-label-lg text-light-on-surface-variant hover:text-burgundy">Shop All</a>
+        <a href="#about" class="font-label text-label-lg text-light-on-surface-variant hover:text-burgundy">About Us</a>
+        <a href="#reviews" class="font-label text-label-lg text-light-on-surface-variant hover:text-burgundy">Reviews</a>
+        <a href="#club" class="font-label text-label-lg text-light-on-surface-variant hover:text-burgundy">Vogue Club</a>
+      </div>
+      <span class="font-label text-label-sm text-light-on-surface-variant">© 2026 Vicky's Vogue</span>
+    </div>
+  </footer>
+</div>
+
+<!-- Bag drawer -->
+<div id="bag-overlay" class="fixed inset-0 z-50 flex justify-end bg-black/40" aria-hidden="true">
+  <aside id="drawer" role="dialog" aria-modal="true" aria-label="Shopping Bag" class="w-full max-w-md bg-light-surface text-light-on-surface flex flex-col border-l border-light-outline-variant" style="height:100dvh">
+    <div class="p-gutter-lg border-b border-light-outline-variant flex items-center justify-between">
+      <h2 class="font-headline text-headline-md">Your Bag</h2>
+      <button id="close-bag-btn" type="button" aria-label="Close bag" class="w-10 h-10 rounded-full border border-light-outline-variant flex items-center justify-center hover:bg-baby-pink-soft hover:border-burgundy"><span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span></button>
+    </div>
+    <div id="bag-items" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md"></div>
+    <div class="p-gutter-lg border-t border-light-outline-variant bg-light-surface-container-low flex flex-col gap-gutter-md" style="padding-bottom:calc(24px + env(safe-area-inset-bottom))">
+      <p id="ship-msg" class="font-label text-label-sm text-light-on-surface-variant"></p>
+      <div class="h-1.5 rounded-full bg-baby-pink/60 overflow-hidden"><div id="ship-bar" class="h-full bg-burgundy transition-all duration-500" style="width:0"></div></div>
+      <div class="flex items-center justify-between"><span class="font-title text-title-md">Subtotal</span><span id="bag-subtotal" class="font-title text-title-lg text-burgundy tabular-nums">$0</span></div>
+      <button id="checkout-btn" type="button" disabled class="w-full rounded-full bg-burgundy text-on-burgundy py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-black hover:text-on-black disabled:opacity-40 disabled:pointer-events-none">Proceed to Checkout</button>
+      <p id="checkout-note" hidden class="pop font-label text-label-sm text-burgundy text-center">Order preview ready! Free shipping applied.</p>
+    </div>
+  </aside>
+</div>
+<div id="toast" class="fixed left-1/2 z-[60] bg-black text-on-black font-label text-label-lg rounded-full px-5 py-3 flex items-center gap-2 max-w-[90vw]" role="status" aria-live="polite" style="bottom:calc(20px + env(safe-area-inset-bottom))"></div>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+  const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+  let tt;function toast(m){const t=$('#toast');t.innerHTML='<span class="material-symbols-outlined text-baby-pink" aria-hidden="true">check_circle</span><span></span>';t.lastChild.textContent=m;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2200)}
+
+  // Filters
+  const chips=$$('.filter-chip'),cards=$$('.product-card');
+  const ON='filter-chip shrink-0 whitespace-nowrap inline-flex items-center justify-center rounded-full bg-burgundy text-on-burgundy px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change';
+  const OFF='filter-chip shrink-0 whitespace-nowrap inline-flex items-center justify-center rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change hover:bg-baby-pink-soft hover:border-burgundy';
+  function applyFilter(cat){
+    let n=0;
+    cards.forEach(c=>{const m=cat==='all'||c.dataset.category===cat;c.hidden=!m;if(m){n++;c.classList.add('in');c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}});
+    $('#visible-count').textContent=n;
+    chips.forEach(b=>{const s=b.dataset.filter===cat;b.setAttribute('aria-pressed',s);b.className=s?ON:OFF});
+  }
+  chips.forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.filter)));
+  $$('[data-category-jump]').forEach(a=>a.addEventListener('click',()=>applyFilter(a.dataset.categoryJump)));
+
+  // Wishlist
+  const wish=new Set(store.get('vv_wish',[]));
+  $$('.wishlist-toggle').forEach(btn=>{
+    const id=btn.closest('.product-card').querySelector('[data-add-to-bag]').dataset.id;btn.dataset.id=id;
+    const sync=()=>{const on=wish.has(id);btn.classList.toggle('saved',on);btn.querySelector('span').style.fontVariationSettings=on?"'FILL' 1":"'FILL' 0"};
+    sync();
+    btn.addEventListener('click',()=>{wish.has(id)?wish.delete(id):(wish.add(id),toast('Saved to your favorites'));sync();count();store.set('vv_wish',[...wish]);btn.classList.add('bump');setTimeout(()=>btn.classList.remove('bump'),400)});
+  });
+  function count(){const c=$('#wish-count');c.textContent=wish.size;c.hidden=!wish.size}
+  count();
+  $('#wishlist-header-btn').addEventListener('click',()=>{toast(wish.size?wish.size+' saved piece'+(wish.size>1?'s':''):'Tap the heart on a piece to save it');if(wish.size)$('#shop').scrollIntoView({behavior:'smooth'})});
+
+  // Bag
+  const FREE=75;let bag=store.get('vv_bag',[]);
+  const ov=$('#bag-overlay');
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function render(){
+    const qty=bag.reduce((s,i)=>s+i.qty,0),sub=bag.reduce((s,i)=>s+i.price*i.qty,0);
+    $('#bag-count').textContent=qty;$('#bag-subtotal').textContent='$'+sub;
+    $('#checkout-btn').disabled=!bag.length;if(!bag.length)$('#checkout-note').hidden=true;
+    $('#ship-bar').style.width=Math.min(100,sub/FREE*100)+'%';
+    $('#ship-msg').textContent=sub>=FREE?'You unlocked free shipping!':'Add $'+(FREE-sub)+' more for free shipping';
+    $('#bag-items').innerHTML=bag.length?bag.map((i,x)=>`<div class="pop flex gap-3 p-gutter-sm rounded-md border border-light-outline-variant bg-light-surface">
+      <img src="${esc(i.img)}" alt="${esc(i.name)}" class="w-16 h-20 object-cover rounded-sm shrink-0">
+      <div class="flex-1 min-w-0"><p class="font-title text-title-md leading-snug">${esc(i.name)}</p>
+      <p class="font-body text-body-md text-light-on-surface-variant">${esc(i.color)} • <span class="tabular-nums">$${i.price}</span></p>
+      <div class="flex items-center gap-gutter-sm pt-gutter-xs"><button type="button" data-dec="${x}" aria-label="Decrease quantity" class="w-8 h-8 rounded-full border border-light-outline-variant hover:border-burgundy">−</button><span class="font-label text-label-lg tabular-nums w-5 text-center">${i.qty}</span><button type="button" data-inc="${x}" aria-label="Increase quantity" class="w-8 h-8 rounded-full border border-light-outline-variant hover:border-burgundy">+</button></div></div>
+      <button type="button" data-del="${x}" aria-label="Remove ${esc(i.name)}" class="self-start w-8 h-8 flex items-center justify-center text-light-on-surface-variant hover:text-burgundy"><span class="material-symbols-outlined" aria-hidden="true">delete</span></button></div>`).join(''):
+      '<div class="py-16 text-center text-light-on-surface-variant"><span class="material-symbols-outlined text-burgundy text-5xl" aria-hidden="true">shopping_bag</span><p class="font-body text-body-md mt-3">Your bag is empty. Add a piece from The Edit to get started.</p></div>';
+    store.set('vv_bag',bag);
+  }
+  $('#bag-items').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    if(d.inc!==undefined)bag[d.inc].qty++;else if(d.dec!==undefined){bag[d.dec].qty>1?bag[d.dec].qty--:bag.splice(d.dec,1)}else if(d.del!==undefined)bag.splice(d.del,1);else return;render()});
+  $$('[data-add-to-bag]').forEach(btn=>btn.addEventListener('click',()=>{
+    const d=btn.dataset,ex=bag.find(i=>i.id===d.id);
+    ex?ex.qty++:bag.push({id:d.id,name:d.name,color:d.color,price:Number(d.price),img:d.img,qty:1});
+    render();toast(d.name+' added to bag');
+    const c=$('#bag-count');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');
+  }));
+  const openBag=()=>{ov.classList.add('open');ov.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'};
+  const closeBag=()=>{ov.classList.remove('open');ov.setAttribute('aria-hidden','true');document.body.style.overflow=''};
+  $('#open-bag-btn').addEventListener('click',openBag);$('#close-bag-btn').addEventListener('click',closeBag);
+  ov.addEventListener('click',e=>{if(e.target===ov)closeBag()});
+  $('#checkout-btn').addEventListener('click',()=>{$('#checkout-note').hidden=false});
+  render();
+
+  // Mobile menu
+  const menu=$('#menu');
+  const closeMenu=()=>{menu.classList.remove('open');$('#menu-btn').setAttribute('aria-expanded','false');$('#menu-ic').textContent='menu'};
+  $('#menu-btn').addEventListener('click',()=>{const o=menu.classList.toggle('open');$('#menu-btn').setAttribute('aria-expanded',o);$('#menu-ic').textContent=o?'close':'menu'});
+  $$('#menu a').forEach(a=>a.addEventListener('click',closeMenu));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeBag();closeMenu()}});
+
+  // Newsletter
+  $('#club-form').addEventListener('submit',e=>{e.preventDefault();$('#club-thanks').hidden=false;e.target.reset()});
+
+  // Scroll reveal + counters
+  const countUp=el=>{const to=+el.dataset.count,t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)})(t0)};
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');en.target.querySelectorAll('[data-count]').forEach(countUp);io.unobserve(en.target)}}),{threshold:.1});
+    $$('.reveal').forEach(el=>io.observe(el));
+  }else{$$('.reveal').forEach(el=>el.classList.add('in'));$$('[data-count]').forEach(el=>el.textContent=el.dataset.count)}
+})();
+</script>
+</body>
+</html>
